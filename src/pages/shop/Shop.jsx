@@ -1,42 +1,14 @@
-import React from 'react';
-import {shop} from "../../data.js";
-import {products} from "../../data.js";
+import Products from "../../components/products/Products.jsx"
+import RatingSystem from "../../components/ratingSystem/RatingSystem.jsx";
+import LatestPosts from "../../components/latestPosts/LatestPosts.jsx";
+import Brands from "../../components/brands/Brands.jsx";
 import "./Shop.scss"
-import PageBanner from "../../components/pageBanner/PageBanner.jsx";
-import Card from "../../components/card/Card.jsx";
 const Shop = () => {
-    return (
-        <div className="shop">
-            <PageBanner title={shop.title} lastLabel={shop.title} />
-            <div className="shop_inner container">
-                <div className="shop_main">
-                    <div className="shop_top">
-                        <p className="shop_results">{shop.resultsText}</p>
-                        <select className="shop_sort">
-                            {shop.sortOptions.map((option)=>(
-                                <option key={option} value={option}>
-                                    {option}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-                    <ul className="shop_grid">
-                        {products.slice(0,12).map((product) => (
-                            <li className="shop_item" key={product.id}>
-                                <Card isFull image={product.image} name={product.name} price={product.price}
-                                oldPrice={product.oldPrice}/>
-
-                            </li>
-                        ))}
-
-
-                    </ul>
-                </div>
-                    <aside className="shop_sidebar">
-
-                    </aside>
-
-            </div>
+   return(<div className="shop">
+<Products/>
+           <RatingSystem/>
+           <LatestPosts/>
+           <Brands/>
         </div>
     );
 };

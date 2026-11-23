@@ -34,6 +34,9 @@
    height: 100%;
    object-fit: contain;
  }
+.card--full .card_img {
+  object-fit: cover;
+}
 .card_name {
   font-size: 21px;
   font-weight: 300;

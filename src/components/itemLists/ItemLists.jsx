@@ -1,4 +1,4 @@
-import {home} from "../../data.js";
+import { home, products } from "../../data.js";
 import SectionTitle from "../sectionTitle/SectionTitle.jsx";
 import Card from "../card/Card.jsx";
 import "./ItemLists.scss"
@@ -11,9 +11,18 @@ const ItemLists = () => {
                     <div className="item-lists_column" key={list.title}>
                         <SectionTitle title={list.title} />
 <div className="card_info">
-                        {list.items.map((item) => (
-                            <Card key={item.id} image={item.image} name={item.name} price={item.price} oldPrice={item.oldPrice} />
-                        ))}
+    {products
+        .filter((product) => list.productIds.includes(product.id))
+        .map((product) => (
+            <Card
+                key={product.id}
+                id={product.id}
+                image={product.image}
+                name={product.name}
+                price={product.price}
+                oldPrice={product.oldPrice}
+            />
+        ))}
 </div>
                     </div>
                 ))}

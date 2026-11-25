@@ -65,6 +65,7 @@ const Products = () => {
                             <li className="products_item" key={product.id}>
                                 <Card
                                     isFull
+                                    id={product.id}
                                     image={product.image}
                                     name={product.name}
                                     price={product.price}

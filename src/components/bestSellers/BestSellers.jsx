@@ -6,16 +6,16 @@ import {Icon} from "@iconify/react";
 import "swiper/css";
 import Card from "../card/Card.jsx";
 import SectionTitle from "../sectionTitle/SectionTitle.jsx";
-const BestSellers = () => {
-    const bestItems = products.filter((product) =>
-        home.bestSelling.productIds.includes(product.id)
-    );
+const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, productIds = home.bestSelling.productIds }) => {
+    const bestItems = products.filter((product) => productIds.includes(product.id));
+
     return (
         <section className="best-sellers">
             <div className="best-sellers_inner container">
                 <div className="best-sellers_head">
-                    <SectionTitle title={home.bestSelling.title} />
+                    <SectionTitle title={title} />
                 </div>
+                {isSlider ? (
                 <div className="best-sellers_slider-box">
                 <button className="best-sellers_arrow best-sellers_arrow--prev" type="button" aria-label="Previous products">
                     <Icon icon="solar:alt-arrow-left-outline" />
@@ -23,7 +23,6 @@ const BestSellers = () => {
                 <Swiper
                     className="best-sellers_slider"
                     modules={[Navigation]}
-                    navigation={{ prevEl: ".best-sellers_arrow--prev", nextEl: ".best-sellers_arrow--next" }}
                     slidesPerView={5}
                     spaceBetween={20}
                     breakpoints={{
@@ -32,10 +31,15 @@ const BestSellers = () => {
                         992: { slidesPerView: 4 },
                         1200: { slidesPerView: 5 },
                     }}
+                    navigation={{
+                        prevEl: ".best-sellers_arrow--prev",
+                        nextEl: ".best-sellers_arrow--next",
+                    }}
+
                 >
                     {bestItems.map((item) => (
                         <SwiperSlide key={item.id}>
-                            <Card image={item.image} name={item.name} price={item.price} />
+                            <Card isFull id={item.id} image={item.image} name={item.name} price={item.price} />
                         </SwiperSlide>
                     ))}
                 </Swiper>
@@ -43,7 +47,15 @@ const BestSellers = () => {
                 <button className="best-sellers_arrow best-sellers_arrow--next" type="button" aria-label="Next products">
                     <Icon icon="solar:alt-arrow-right-outline" />
                 </button>
-                </div>
+                </div>): (
+                    <ul className="best-sellers_grid">
+                        {bestItems.map((item) => (
+                            <li className="best-sellers_item" key={item.id}>
+                                <Card isFull id={item.id} image={item.image} name={item.name} price={item.price} />
+                            </li>
+                        ))}
+                    </ul>
+                )}
 
             </div>
         </section>

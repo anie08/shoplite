@@ -6,9 +6,6 @@
   flex-direction: column;
   gap: 39px;
 }
-.best-sellers_slider .card {
-  width: 100%;
-}
 
 .best-sellers_slider-box{
   position: relative;
@@ -35,8 +32,23 @@
   @media (max-width: 1199px) {
     &--prev { left: 0; }
     &--next { right: 0; }
+
   }
   @media (max-width: 767px) {
     display: none;
+  }
+}
+.best-sellers_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.best-sellers_item {
+  width: calc((100% - 4 * 20px) / 5);
+  @media (max-width: 1199px) {
+    width: calc((100% - 2 * 20px) / 3);
+  }
+  @media (max-width: 767px) {
+    width: calc((100% - 20px) / 2);
   }
 }

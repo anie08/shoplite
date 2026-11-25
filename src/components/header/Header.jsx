@@ -1,5 +1,5 @@
 import "./Header.scss";
-import { Link , NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { NAVIGATION ,HEADER_ICONS } from "../../constants";
 import { topInfo } from "../../data";
 import logo from "../../assets/logo/Logo.svg"
@@ -8,13 +8,17 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import MobileMenu from "../mobileMenu/MobileMenu.jsx"
 import{useState} from "react";
 import { Icon } from "@iconify/react";
+import { useCart } from "../../context/CartContext.jsx";
 
 const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const { count } = useCart();
+    const { pathname } = useLocation();
     const closeMenu = () => {
 
         setIsOpen(false);
     };
+    const [isPagesOpen, setIsPagesOpen] = useState(false);
     const toggleMenu = () => {
         setIsOpen(!isOpen);
     };
@@ -59,29 +63,55 @@ const Header = () => {
                             <img src={logo} alt="ShopLite" />
                         </Link>
                         <nav className="header-nav_menu">
-                        <ul className="header-nav_list">
-                            {NAVIGATION.map((item) => (
-                                <li className="header-nav_item" key={item.name}>
-                                    {item.children ? (
-                                        <button className="header-nav_link" type="button">
-                                            {item.name}
-                                        </button>
-                                    ) : (
-                                        <NavLink
-                                            to={item.to}
-                                            end={item.to === "/"}
-                                            className={({ isActive }) =>
-                                                classNames("header-nav_link", {
-                                                    "header-nav_link--active": isActive,
-                                                })
-                                            }
-                                        >
-                                            {item.name}
-                                        </NavLink>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
+                            <ul className="header-nav_list">
+                                {NAVIGATION.map((item) => (
+                                    <li className="header-nav_item" key={item.name}>
+                                        {item.children ? (
+                                            <>
+                                                <button
+                                                    className={classNames("header-nav_link", {
+                                                        "header-nav_link--active": item.children.some((child) => child.to === pathname),
+                                                    })}                                                    type="button"
+                                                    aria-expanded={isPagesOpen}
+                                                    onClick={() => setIsPagesOpen(!isPagesOpen)}
+                                                >
+                                                    {item.name}
+                                                </button>
+                                                {isPagesOpen && (
+                                                    <ul className="header-nav_dropdown">
+                                                        {item.children.map((child) => (
+                                                            <li className="header-nav_dropdown-item" key={child.name}>
+                                                                <NavLink
+                                                                    className={({ isActive }) =>
+                                                                        classNames("header-nav_dropdown-link", {
+                                                                            "header-nav_dropdown-link--active": isActive,
+                                                                        })
+                                                                    }                                                                    to={child.to}
+                                                                    onClick={() => setIsPagesOpen(false)}
+                                                                >
+                                                                    {child.name}
+                                                                </NavLink>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </>
+                                        ) : (
+                                            <NavLink
+                                                to={item.to}
+                                                end={item.to === "/"}
+                                                className={({ isActive }) =>
+                                                    classNames("header-nav_link", {
+                                                        "header-nav_link--active": isActive,
+                                                    })
+                                                }
+                                            >
+                                                {item.name}
+                                            </NavLink>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
                         </nav>
                     <ul className="header-nav_icons">
                         {HEADER_ICONS.map((item) => (
@@ -89,6 +119,9 @@ const Header = () => {
                                 {item.to ? (
                                     <Link className="header-nav_icon" to={item.to} aria-label={item.label}>
                                         <Icon icon={item.icon} />
+                                        {item.name === "cart" && count > 0 && (
+                                            <span className="header-nav_badge">{count}</span>
+                                        )}
                                     </Link>
                                 ) : (
                                     <button className="header-nav_icon" type="button" aria-label={item.label}>

@@ -7,7 +7,18 @@ $border-light: #e6e6e6;
 .shoplite-product-page {
   padding: 50px 0 80px;
   color: $text-main;
-}
+    display: flex;
+    flex-direction: column;
+    gap: 140px;
+    @media (max-width: 1199px) {
+      gap: 100px;
+    }
+
+    @media (max-width: 767px) {
+      gap: 60px;
+    }
+  }
+
 
 
 
@@ -151,45 +162,13 @@ $border-light: #e6e6e6;
   margin-bottom: 12px;
 }
 
-.quantity-box {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid $border-light;
-  border-radius: 6px;
-  height: 40px;
-  margin-bottom: 20px;
-
-  button {
-    width: 36px;
-    height: 100%;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: $text-main;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-
-    &:hover {
-      color: $accent-coral;
-    }
-  }
-
-  span {
-    min-width: 36px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-  }
-}
-
 .product-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
+  margin-top: 20px;
 }
 
 .btn-wishlist-circle {
@@ -242,6 +221,10 @@ $border-light: #e6e6e6;
 .btn-pill--dark {
   background: $dark-bg;
   color: #fff;
+}
+
+.btn-pill--added {
+  background: #2e9e5b;
 }
 
 .product-tabs-section {

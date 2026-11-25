@@ -7,7 +7,7 @@ export const NAVIGATION = [
         name: "Pages",
         to: null,
         children: [
-            { name: "Product", to: "/shop/1" },
+            { name: "Product", to: "/products/1" },
             { name: "Cart", to: "/cart" },
             { name: "Checkout", to: "/checkout" },
             { name: "Blog post", to: "/blog/1" },

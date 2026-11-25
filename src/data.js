@@ -174,39 +174,12 @@ export const home = {
     button: "Shop collection",
   },
   itemLists: [
-    {
-      title: "Featured",
-      items: [
-        { id: 1, name: "Wireless headset", price: 500, image: "/images/products/audio/wireless-headset.jpg" },
-        { id: 2, name: "Iphone x Pro Max", price: 820, image: "/images/products/phones/iphone-x-pro-max.jpg" },
-        { id: 3, name: "Iphone 11 Pro", price: 960, image: "/images/gallery/phone-on-table.jpg" },
-      ],
-    },
-    {
-      title: "Latest items",
-      items: [
-        { id: 4, name: "Apple airPod", price: 450, image: "/images/products/audio/apple-airpod.jpg" },
-        { id: 5, name: "Screen touch watch", price: 750, image: "/images/products/watches/screen-touch-watch.jpg" },
-        { id: 6, name: "Digital watch", price: 660, image: "/images/products/watches/digital-watch.jpg" },
-      ],
-    },
-    {
-      title: "Best reviewed",
-      items: [
-        { id: 7, name: "Wireless Joysticks", price: 350, image: "/images/products/accessories/wireless-joysticks.jpg" },
-        { id: 8, name: "Apple White AirPod", price: 330, image: "/images/products/audio/apple-white-airpod.jpg" },
-        { id: 9, name: "Gimbal stabilizer", price: 920, image: "/images/products/accessories/gimbal-stabilizer.jpg" },
-      ],
-    },
-    {
-      title: "On sale",
-      items: [
-        { id: 10, name: "Iphone 15 pro max", oldPrice: 1666, price: 999, image: "/images/products/phones/iphone-15-pro-max-camera.jpg" },
-        { id: 11, name: "White AirPods", oldPrice: 500, price: 410, image: "/images/products/audio/white-airpods.jpg" },
-        { id: 12, name: "Security CCTV camera", oldPrice: 600, price: 500, image: "/images/products/accessories/security-cctv-camera.jpg" },
-      ],
-    },
+    { title: "Featured", productIds: [14, 15, 11] },
+    { title: "Latest items", productIds: [16, 17, 18] },
+    { title: "Best reviewed", productIds: [19, 20, 21] },
+    { title: "On sale", productIds: [13, 22, 23] },
   ],
+
 };
 
 /* ============================================================

@@ -1,22 +1,33 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import classNames from "classnames";
+import BestSellers from "../../components/bestSellers/BestSellers.jsx";
+import RatingSystem from "../../components/ratingSystem/RatingSystem.jsx";
+import LatestPosts from "../../components/latestPosts/LatestPosts.jsx";
+import Brands from "../../components/brands/Brands.jsx";
+import QuantityBox from "../../components/quantityBox/QuantityBox.jsx";
 import {
     FaHeart,
     FaRegHeart,
     FaStar,
     FaRegStar,
-    FaMinus,
-    FaPlus,
+
 } from "react-icons/fa";
 
-import { productPage } from "../../data.js";
+import { productPage, products } from "../../data.js";
+import { useCart } from "../../context/CartContext.jsx";
 import "./ProductPage.scss";
 
 const ProductDetails = () => {
     const navigate = useNavigate();
-    const product = productPage;
-
+    const { id } = useParams();
+    const found = products.find((item) => item.id === Number(id));
+    const product = found
+        ? { ...productPage, name: found.name, price: `$${found.price}`, images: [found.image] }
+        : productPage;
+    const MAX_QUANTITY = 10;
+    const { addToCart } = useCart();
+    const [isAdded, setIsAdded] = useState(false);
     const [isLiked, setIsLiked] = useState(false);
     const [selectedColor, setSelectedColor] = useState(
         product.colors?.items?.[0] || ""
@@ -42,19 +53,26 @@ const ProductDetails = () => {
         setSelectedSize(product.sizes?.items?.[0] || "");
         setActiveImage(0);
         setQuantity(1);
-    }, []);
+    }, [id]);
+
+    useEffect(() => {
+        if (!isAdded) return;
+        const timer = setTimeout(() => setIsAdded(false), 2000);
+        return () => clearTimeout(timer);
+    }, [isAdded]);
 
     const handleAddToCart = () => {
-        console.log("Added to cart:", {
-            name: product.name,
-            price: product.price,
-            color: selectedColor,
-            size: selectedSize,
-            quantity,
-            image: product.images[activeImage],
-        });
+        addToCart(
+            {
+                id: found ? found.id : 0,
+                name: product.name,
+                price: found ? found.price : Number(productPage.price.replace(/[^0-9.]/g, "")),
+                image: product.images[activeImage],
+            },
+            Number(quantity) || 1
+        );
+        setIsAdded(true);
     };
-
     const handleOrderNow = () => {
         handleAddToCart();
         navigate("/checkout");
@@ -191,26 +209,7 @@ const ProductDetails = () => {
 
                     <div className="product-summary__stock">{product.stock}</div>
 
-                    <div className="quantity-box">
-                        <button
-                            type="button"
-                            className="quantity-box__btn quantity-box__btn--minus"
-                            aria-label="Decrease quantity"
-                            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        >
-                            <FaMinus className="quantity-box__icon" />
-                        </button>
-                        <span className="quantity-box__value">{quantity}</span>
-                        <button
-                            type="button"
-                            className="quantity-box__btn quantity-box__btn--plus"
-                            aria-label="Increase quantity"
-                            onClick={() => setQuantity((q) => q + 1)}
-                        >
-                            <FaPlus className="quantity-box__icon" />
-                        </button>
-                    </div>
-
+                    <QuantityBox quantity={quantity} setQuantity={setQuantity} max={MAX_QUANTITY} />
                     <div className="product-actions">
                         <button
                             type="button"
@@ -222,10 +221,12 @@ const ProductDetails = () => {
 
                         <button
                             type="button"
-                            className="btn-pill btn-pill--dark"
+                            className={classNames("btn-pill btn-pill--dark", {
+                                "btn-pill--added": isAdded,
+                            })}
                             onClick={handleAddToCart}
                         >
-                            {product.buttons.addToCart}
+                            {isAdded ? "Added ✓" : product.buttons.addToCart}
                         </button>
 
                         <button
@@ -449,6 +450,10 @@ const ProductDetails = () => {
                     )}
                 </div>
             </div>
+            <BestSellers title={productPage.related.title} isSlider={false} productIds={productPage.related.productIds}/>
+      <RatingSystem/>
+<LatestPosts/>
+            <Brands/>
         </div>
     );
 };

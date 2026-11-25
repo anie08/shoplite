@@ -2,13 +2,12 @@ import { useNavigate } from "react-router-dom";
 import "./Card.scss";
 import classNames from "classnames";
 
-const Card = ({  image, name, price, oldPrice, isFull }) => {
+const Card = ({ id, image, name, price, oldPrice, isFull }) => {
     const navigate = useNavigate();
 
     const handleClick = () => {
 
-            navigate("/products");
-
+        navigate(`/products/${id}`);
     };
 
     return (

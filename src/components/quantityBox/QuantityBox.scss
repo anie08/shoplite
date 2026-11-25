@@ -1,0 +1,67 @@
+.quantity-box {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+
+
+    .button {
+      width: 36px;
+      height: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+
+
+    }
+
+    span {
+      min-width: 36px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+
+.quantity-box_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 100%;
+  background: none;
+  border: none;
+  color: #272727;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    color: #ff6b4a;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.quantity-box_input {
+  width: 40px;
+  border: none;
+  background: none;
+  text-align: center;
+  font: inherit;
+  font-size: 14px;
+  -moz-appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+}

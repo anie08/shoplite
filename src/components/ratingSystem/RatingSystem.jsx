@@ -22,8 +22,8 @@ const RatingSystem = () => {
                         spaceBetween={20}
                         breakpoints={{
                             0: { slidesPerView: 1 },
-                            576: { slidesPerView: 3 },
-
+                            768: { slidesPerView: 2 },
+                            1200: { slidesPerView: 3 },
                         }}
                     >
                         {customerReviews.reviews.map((item) => (

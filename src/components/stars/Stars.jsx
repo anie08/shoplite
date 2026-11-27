@@ -1,5 +1,5 @@
-import starYellow from "../../assets/images/Star 3.svg";
-import starGrey from "../../assets/images/Star 5.svg";
+import starYellow from "../../assets/images/star-filled.svg";
+import starGrey from "../../assets/images/star-empty.svg";
 import "./Stars.scss";
 const Stars = ({ rating }) => {
     const total = [1, 2, 3, 4, 5];

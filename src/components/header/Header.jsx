@@ -2,17 +2,19 @@ import "./Header.scss";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { NAVIGATION ,HEADER_ICONS } from "../../constants";
 import { topInfo } from "../../data";
-import logo from "../../assets/logo/Logo.svg"
+import logo from "../../assets/logo/logo.svg"
 import classNames from "classnames";
 import { RxHamburgerMenu } from "react-icons/rx";
 import MobileMenu from "../mobileMenu/MobileMenu.jsx"
-import{useState} from "react";
+import {useEffect, useState} from "react";
 import { Icon } from "@iconify/react";
 import { useCart } from "../../context/CartContext.jsx";
+import { useWishlist } from "../../context/WishlistContext.jsx";
 
 const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const { count } = useCart();
+    const { wishlist } = useWishlist();
     const { pathname } = useLocation();
     const closeMenu = () => {
 
@@ -30,6 +32,15 @@ const Header = () => {
         setIsTopOpen(false);
         localStorage.setItem("topBarClosed", "true");
     };
+
+    useEffect(() => {
+        fetch('https://dummyjson.com/products')
+            .then(res => res.json())
+            .then(data => console.log(data));
+    },[])
+
+
+
     return (
         <>
         <header className="header">
@@ -121,6 +132,9 @@ const Header = () => {
                                         <Icon icon={item.icon} />
                                         {item.name === "cart" && count > 0 && (
                                             <span className="header-nav_badge">{count}</span>
+                                        )}
+                                        {item.name === "wishlist" && wishlist.length > 0 && (
+                                            <span className="header-nav_badge">{wishlist.length}</span>
                                         )}
                                     </Link>
                                 ) : (

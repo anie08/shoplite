@@ -16,7 +16,11 @@ const Card = ({ id, image, name, price, oldPrice, isFull }) => {
             onClick={handleClick}
         >
             <div className="card_img-box">
-                <img className="card_img" src={image} alt={name} />
+                <img
+                    className={classNames("card_img", { "card_img--photo": image?.endsWith(".jpg") })}
+                    src={image}
+                    alt={name}
+                />
             </div>
             <div className="card_info">
                 <p className="card_name">{name}</p>

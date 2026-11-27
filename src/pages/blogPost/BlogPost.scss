@@ -1,0 +1,152 @@
+.blog-post {
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+  @media (max-width: 1199px) {
+    gap: 100px;
+  }
+  @media (max-width: 767px) {
+    gap: 60px;
+  }
+}
+
+.blog-post_article {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.blog-post_img-box {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.blog-post_meta {
+  font-size: 16px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ff6543;
+}
+
+.blog-post_text {
+  font-size: 18px;
+  font-weight: 200;
+  line-height: 1.6;
+  color: #272727;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
+}
+
+.blog-post_quote {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 200;
+  line-height: 1.5;
+  @media (max-width: 767px) {
+    font-size: 20px;
+  }
+}
+
+.blog-post_section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blog-post_subtitle {
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #272727;
+  @media (max-width: 767px) {
+    font-size: 22px;
+  }
+}
+.blog-post_title {
+  font-size: 40px;
+  font-weight: 200;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #272727;
+  @media (max-width: 1199px) {
+    font-size: 32px;
+  }
+  @media (max-width: 767px) {
+    font-size: 24px;
+  }
+}
+
+.blog-post_media {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+.blog-post_media-img {
+  flex: 0 0 40%;
+  aspect-ratio: 4 / 3;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 767px) {
+    flex: none;
+    width: 100%;
+  }
+}
+
+.blog-post_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.blog-post_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.blog-post_tag,
+.blog-post_share {
+  font-size: 16px;
+  font-weight: 200;
+}
+
+.blog-post_nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+.blog-post_nav-link {
+  font-size: 16px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #272727;
+  &:hover {
+    color: #ff6543;
+  }
+}

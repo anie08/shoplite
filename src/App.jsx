@@ -9,9 +9,13 @@ import Contact from "./pages/contact/Contact.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
 import Checkout from "./pages/checkout/Checkout.jsx"
+import BlogPost from "./pages/blogPost/BlogPost.jsx";
+import Wishlist from "./pages/wishlist/Wishlist.jsx";
+import { WishlistProvider } from "./context/WishlistContext.jsx";
 const App = () => {
     return (
         <CartProvider>
+        <WishlistProvider>
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Layout />}>
@@ -23,6 +27,8 @@ const App = () => {
                     <Route path="contact" element={<Contact />} />
                     <Route path="cart" element={<Cart />} />
                     <Route path="checkout" element={<Checkout />} />
+                    <Route path="blog/:id" element={<BlogPost />} />
+                    <Route path="wishlist" element={<Wishlist />} />
                 </Route>
 
                 {/*<Route path="contact" element={<Contact />} />*/}
@@ -32,6 +38,7 @@ const App = () => {
 
             </Routes>
         </BrowserRouter>
+        </WishlistProvider>
         </CartProvider>
     );
 };

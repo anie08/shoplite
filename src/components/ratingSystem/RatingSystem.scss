@@ -1,5 +1,11 @@
-.rating-system_slider-box{
+.rating-system_slider-box {
   position: relative;
+  @media (max-width: 1199px) {
+    padding: 0 62px;
+  }
+  @media (max-width: 767px) {
+    padding: 0;
+  }
 }
 .rating-system_arrow {
   display: flex;
@@ -24,6 +30,9 @@
     &--prev { left: 0; }
     &--next { right: 0; }
   }
+  @media (max-width: 767px) {
+    display: none;
+  }
 }
 .rating-system_block{
   display: flex;
@@ -42,4 +51,17 @@
 }
 .rating-system_block_info_item_name{
   margin-top: 8px;
+}
+.rating-system_slide {
+  height: auto;
+}
+.rating-system_block_info_item {
+  height: 100%;
+  box-sizing: border-box;
+  @media (max-width: 1199px) {
+    padding: 30px;
+  }
+  @media (max-width: 767px) {
+    padding: 20px;
+  }
 }

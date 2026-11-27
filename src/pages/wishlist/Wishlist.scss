@@ -1,0 +1,37 @@
+.wishlist {
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+  @media (max-width: 1199px) {
+    gap: 100px;
+  }
+  @media (max-width: 767px) {
+    gap: 60px;
+  }
+}
+
+.wishlist_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.wishlist_item {
+  width: calc((100% - 3 * 20px) / 4);
+  @media (max-width: 1199px) {
+    width: calc((100% - 2 * 20px) / 3);
+  }
+  @media (max-width: 767px) {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+.wishlist_empty {
+  font-size: 18px;
+  font-weight: 200;
+}
+
+.wishlist_link {
+  color: #ff6543;
+  text-decoration: underline;
+}

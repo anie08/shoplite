@@ -1,7 +1,7 @@
 import {footer} from "../../data.js";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import logo from "../../assets/logo/Logo.svg"
+import logo from "../../assets/logo/logo.svg"
 
 import './Footer.scss'
 

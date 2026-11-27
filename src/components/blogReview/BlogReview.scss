@@ -1,0 +1,140 @@
+.blog-review {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.blog-review_title {
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #272727;
+}
+
+.blog-review_list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.blog-review_comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  &--reply {
+    margin-left: 90px;
+    @media (max-width: 767px) {
+      margin-left: 40px;
+    }
+  }
+}
+
+.blog-review_avatar {
+  flex: none;
+  width: 70px;
+  height: 70px;
+  border-radius: 6px;
+  overflow: hidden;
+  @media (max-width: 767px) {
+    width: 50px;
+    height: 50px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.blog-review_info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.blog-review_name {
+  font-size: 18px;
+  font-weight: 300;
+  color: #272727;
+}
+
+.blog-review_date {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 200;
+  color: #999;
+}
+
+.blog-review_text,
+.blog-review_note,
+.blog-review_checkbox {
+  font-size: 16px;
+  font-weight: 200;
+  color: #272727;
+}
+
+.blog-review_reply {
+  padding: 0;
+  background: none;
+  color: #ff6543;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.blog-review_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-review_input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+  &:focus {
+    border-color: #ff6543;
+  }
+  &--textarea {
+    resize: vertical;
+  }
+}
+
+.blog-review_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blog-review_checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.blog-review_btn {
+  align-self: flex-start;
+  padding: 18px 42px;
+  border-radius: 200px;
+  background-color: #ff6543;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}

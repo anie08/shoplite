@@ -16,6 +16,7 @@ import {
 
 import { productPage, products } from "../../data.js";
 import { useCart } from "../../context/CartContext.jsx";
+import { useWishlist } from "../../context/WishlistContext.jsx";
 import "./ProductPage.scss";
 
 const ProductDetails = () => {
@@ -28,7 +29,9 @@ const ProductDetails = () => {
     const MAX_QUANTITY = 10;
     const { addToCart } = useCart();
     const [isAdded, setIsAdded] = useState(false);
-    const [isLiked, setIsLiked] = useState(false);
+    const { isInWishlist, toggleWishlist } = useWishlist();
+    const productId = found ? found.id : 0;
+    const isLiked = isInWishlist(productId);
     const [selectedColor, setSelectedColor] = useState(
         product.colors?.items?.[0] || ""
     );
@@ -79,7 +82,12 @@ const ProductDetails = () => {
     };
 
     const handleToggleWishlist = () => {
-        setIsLiked((prev) => !prev);
+        toggleWishlist({
+            id: productId,
+            name: product.name,
+            price: found ? found.price : Number(productPage.price.replace(/[^0-9.]/g, "")),
+            image: product.images[0],
+        });
     };
 
     const handleReviewSubmit = (e) => {

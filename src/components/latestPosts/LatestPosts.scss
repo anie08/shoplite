@@ -75,11 +75,16 @@ display: flex;
     flex: 1;
   }
 
-  .latest-posts_link{
+  .latest-posts_link {
     text-decoration: underline;
     color: #272727;
     font-size: 21px;
     font-weight: 200;
+    padding: 8px;
     margin-top: auto;
+    align-self: flex-start;
+    &:hover {
+      color: #ff6543;
+    }
   }
 

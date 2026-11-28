@@ -42,15 +42,27 @@ $border-light: #e6e6e6;
 .product-gallery {
   display: flex;
   gap: 18px;
+
+  @media (max-width: 767px) {
+    flex-direction: column-reverse;
+    overflow: hidden;
+  }
 }
 
 .product-gallery__thumbs {
   display: flex;
   flex-direction: column;
   gap: 14px;
+
+  @media (max-width: 767px) {
+    flex-direction: row;
+    overflow-x: auto;
+    width: 100%;
+  }
 }
 
 .thumb-btn {
+  flex: none;
   width: 90px;
   height: 110px;
   border: 1px solid $border-light;
@@ -237,9 +249,18 @@ $border-light: #e6e6e6;
   gap: 36px;
   border-bottom: 1px solid $border-light;
   margin-bottom: 32px;
+
+  @media (max-width: 767px) {
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 .tab-btn {
+  flex: none;
+white-space: nowrap;
   background: none;
   border: none;
   padding: 12px 4px;

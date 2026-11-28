@@ -458,7 +458,7 @@ const ProductDetails = () => {
                     )}
                 </div>
             </div>
-            <BestSellers title={productPage.related.title} isSlider={false} productIds={productPage.related.productIds}/>
+            <BestSellers title={productPage.related.title} productIds={productPage.related.productIds}/>
       <RatingSystem/>
 <LatestPosts/>
             <Brands/>

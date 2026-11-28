@@ -1,3 +1,7 @@
+import RatingSystem from "../../components/ratingSystem/RatingSystem.jsx";
+import LatestPosts from "../../components/latestPosts/LatestPosts.jsx";
+import Brands from "../../components/brands/Brands.jsx";
+import Picture from "../../components/picture/Picture.jsx";
 import { posts, blogPost } from "../../data.js";
 import "./BlogPost.scss";
 import { Link, useParams } from "react-router-dom";
@@ -10,7 +14,7 @@ const BlogPost = () => {
         <div className="blog-post">
             <article className="blog-post_article container">
                 <div className="blog-post_img-box">
-                    <img src={post.image} alt={post.title} />
+                    <Picture src={post.image} alt={post.title} />
                 </div>
 
                 <p className="blog-post_meta">{post.date} - {post.category}</p>
@@ -29,7 +33,7 @@ const BlogPost = () => {
 
                 <section className="blog-post_media">
                     <div className="blog-post_media-img">
-                        <img src={blogPost.sectionImage} alt={blogPost.sections[1].title} />
+                        <Picture src={blogPost.sectionImage} alt={blogPost.sections[1].title} />
                     </div>
                     <div className="blog-post_section">
                         <h2 className="blog-post_subtitle">{blogPost.sections[1].title}</h2>
@@ -57,9 +61,13 @@ const BlogPost = () => {
                     </Link>
                 </nav>
             </article>
-<BlogReview/>
+            <BlogReview />
+            <LatestPosts />
+            <RatingSystem />
+            <Brands />
         </div>
     );
 };
 
 export default BlogPost;
+

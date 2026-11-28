@@ -46,13 +46,12 @@ export const customerReviews = {
     },
   ],
 };
-
 export const brands = [
-  { id: 1, name: "Tech", nameLight: "light", modifier: "techlight" },
-  { id: 2, name: "MiniStore.", modifier: "ministore" },
-  { id: 3, name: "Ultras", modifier: "ultras" },
-  { id: 4, name: "Swanky", modifier: "swanky" },
-  { id: 5, name: "Emily", modifier: "emily" },
+  { id: 1, name: "TechLight", image: "/images/brands/techlight.svg" },
+  { id: 2, name: "MiniStore", image: "/images/brands/ministore.svg" },
+  { id: 3, name: "Ultras", image: "/images/brands/ultras.svg" },
+  { id: 4, name: "Swanky", image: "/images/brands/swanky.svg" },
+  { id: 5, name: "Emily", image: "/images/brands/emily.svg" },
 ];
 export const instagram = {
   title: "instagram #shoplite",

@@ -8,7 +8,6 @@ import './Footer.scss'
 const Footer = () => {
     return (<footer className="footer">
         <div className="footer_inner container">
-            <div className="footer_instagram"></div>
             <div className="footer_about">
                 <div className="footer_about-top">
                     <div className="footer_logo"><img src={logo} alt={footer.logo}/></div>

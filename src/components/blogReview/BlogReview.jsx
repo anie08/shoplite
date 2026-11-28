@@ -1,3 +1,4 @@
+import Picture from "../picture/Picture.jsx";
 import classNames from "classnames";
 import { blogPost } from "../../data.js";
 import "./BlogReview.scss";
@@ -29,12 +30,10 @@ const BlogReview = () => {
                 {comments.map((comment) => (
                     <li
                         key={comment.id}
-                        className={classNames("blog-review_comment", {
-                            "blog-review_comment--reply": comment.isReply,
-                        })}
+                        className={classNames("blog-review_comment")}
                     >
                         <div className="blog-review_avatar">
-                            <img src={comment.avatar} alt={comment.name} />
+                            <Picture src={comment.avatar} alt={comment.name} />
                         </div>
                         <div className="blog-review_info">
                             <h3 className="blog-review_name">

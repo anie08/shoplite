@@ -22,12 +22,14 @@ a:focus,
 a:active {
   outline: none;
 }
+
 ul,
 ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
 nav,
 footer,
 header,
@@ -111,11 +113,13 @@ body {
   padding-left: 100px;
 
   @media (max-width: 1199px) {
-    padding: 0 30px;
+    padding-right: 30px;
+    padding-left: 30px;
   }
 
   @media (max-width: 767px) {
-    padding: 0 16px;
+    padding-right: 16px;
+    padding-left: 16px;
   }
 }
 
@@ -135,6 +139,7 @@ h6 {
   --color-gray-bg: #f8f8f8;
   --font-main: "Outfit", sans-serif;
 }
+
 .layout_page {
   animation: page-in 0.4s ease-out;
 }
@@ -154,4 +159,8 @@ h6 {
   .layout_page {
     animation: none;
   }
+}
+
+picture {
+  display: contents;
 }

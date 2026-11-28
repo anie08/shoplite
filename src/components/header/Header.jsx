@@ -6,7 +6,8 @@ import logo from "../../assets/logo/logo.svg"
 import classNames from "classnames";
 import { RxHamburgerMenu } from "react-icons/rx";
 import MobileMenu from "../mobileMenu/MobileMenu.jsx"
-import {useEffect, useState} from "react";
+import { useRef, useState, useEffect } from "react";
+import useClickOutside from "../../hooks/useClickOutside.js";
 import { Icon } from "@iconify/react";
 import { useCart } from "../../context/CartContext.jsx";
 import { useWishlist } from "../../context/WishlistContext.jsx";
@@ -21,6 +22,8 @@ const Header = () => {
         setIsOpen(false);
     };
     const [isPagesOpen, setIsPagesOpen] = useState(false);
+    const pagesRef = useRef(null);
+    useClickOutside(pagesRef, () => setIsPagesOpen(false), isPagesOpen);
     const toggleMenu = () => {
         setIsOpen(!isOpen);
     };
@@ -75,8 +78,11 @@ const Header = () => {
                         </Link>
                         <nav className="header-nav_menu">
                             <ul className="header-nav_list">
-                                {NAVIGATION.map((item) => (
-                                    <li className="header-nav_item" key={item.name}>
+                                {NAVIGATION.map((item) => (<li
+                                    className="header-nav_item"
+                                    key={item.name}
+                                    ref={item.children ? pagesRef : null}
+                                >
                                         {item.children ? (
                                             <>
                                                 <button

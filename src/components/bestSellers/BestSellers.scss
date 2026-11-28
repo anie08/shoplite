@@ -9,6 +9,12 @@
 
 .best-sellers_slider-box{
   position: relative;
+  @media (max-width: 1199px) {
+    padding: 0 62px;
+  }
+  @media (max-width: 767px) {
+    padding: 0 44px;
+  }
 }
 .best-sellers_arrow {
   display: flex;
@@ -35,7 +41,9 @@
 
   }
   @media (max-width: 767px) {
-    display: none;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
   }
 }
 .best-sellers_grid {
@@ -52,3 +60,4 @@
     width: calc((100% - 20px) / 2);
   }
 }
+

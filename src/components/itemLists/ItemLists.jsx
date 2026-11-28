@@ -9,7 +9,7 @@ const ItemLists = () => {
 
                 {home.itemLists.map((list) => (
                     <div className="item-lists_column" key={list.title}>
-                        <SectionTitle title={list.title} />
+                        <SectionTitle title={list.title} isColumn />
 <div className="card_info">
     {products
         .filter((product) => list.productIds.includes(product.id))

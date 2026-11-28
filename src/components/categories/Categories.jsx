@@ -11,7 +11,7 @@ const Categories = () => {
                 </div>
                 <div className="categories_list">
                     {home.categories.items.map((item) => (
-                        <Card key={item.id} image={item.image} name={item.name} />
+                        <Card isFull key={item.id} image={item.image} name={item.name} />
                     ))}
             </div>
             </div>
@@ -20,3 +20,4 @@ const Categories = () => {
 };
 
 export default Categories;
+

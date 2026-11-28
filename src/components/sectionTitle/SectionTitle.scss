@@ -2,7 +2,6 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  overflow: hidden;
 
   &--column {
     flex-direction: column;
@@ -26,13 +25,16 @@
 }
 
 .section-title_line {
-  font-size: 19px;
-  font-weight: 200;
-  color: #d0d0d0;
-  white-space: nowrap;
+  flex: 1;
+  min-width: 40px;
+  height: 16px;
+  background-image: url("../../assets/images/slash.svg");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 8px 16px;
 }
+
 .section-title--column .section-title_line {
-  overflow: hidden;
-  white-space: nowrap;
+  flex: none;
   width: 100%;
 }

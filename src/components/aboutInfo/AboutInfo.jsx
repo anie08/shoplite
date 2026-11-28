@@ -1,3 +1,4 @@
+import Picture from "../picture/Picture.jsx";
 import React from 'react';
 import {about} from "../../data.js";
 import {Icon} from "@iconify/react";
@@ -9,7 +10,7 @@ const AboutInfo = () => {
             <div className="about-info_inner container">
             <div className='about-info_media'>
                 <div className="about-info_img-box">
-                    <img src={about.videoImage} alt={about.heading} />
+                    <Picture src={about.videoImage} alt={about.heading} />
                 </div>
                 <button className="about-info_play" type="button" aria-label="Play video">
                     <Icon icon={about.playIcon} />

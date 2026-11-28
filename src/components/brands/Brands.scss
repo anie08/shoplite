@@ -32,34 +32,23 @@
     font-size: 24px;
   }
 
-  &--techlight {
-    font-family: "Roboto", sans-serif;
-    font-weight: 400;
-  }
 
-  &--ministore {
-    font-family: "Jost", sans-serif;
-    font-size: 45px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
 
-  &--ultras {
-    font-family: "Inter", sans-serif;
-    font-weight: 800;
-    font-size: 37.74px;
-  }
 
-  &--swanky {
-    font-family: "Syne", sans-serif;
-    font-weight: 700;
-  }
-
-  &--emily {
-    font-family: "Lora", serif;
-  }
 }
 
 .brands_light {
   font-weight: 300;
+}
+.brands_img {
+  height: 32px;
+  width: auto;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 1;
+  }
+  @media (max-width: 767px) {
+    height: 24px;
+  }
 }

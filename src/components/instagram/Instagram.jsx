@@ -1,3 +1,4 @@
+import Picture from "../picture/Picture.jsx";
 import { instagram } from "../../data.js";
 import "./Instagram.scss";
 
@@ -9,7 +10,7 @@ const Instagram = () => {
                 <ul className="instagram_list">
                     {instagram.images.map((item) => (
                         <li className="instagram_item" key={item.id}>
-                            <img className="instagram_img" src={item.image} alt={item.alt} />
+                            <Picture className="instagram_img" src={item.image} alt={item.alt} />
                         </li>
                     ))}
                 </ul>
@@ -19,3 +20,4 @@ const Instagram = () => {
 };
 
 export default Instagram;
+

@@ -1,3 +1,6 @@
+import RatingSystem from "../../components/ratingSystem/RatingSystem.jsx";
+import LatestPosts from "../../components/latestPosts/LatestPosts.jsx";
+import Brands from "../../components/brands/Brands.jsx";
 import { checkout } from "../../data.js";
 import PageBanner from "../../components/pageBanner/PageBanner.jsx";
 import { useCart } from "../../context/CartContext.jsx";
@@ -74,8 +77,12 @@ const Checkout = () => {
                     </button>
                 </aside>
             </section>
+            <RatingSystem />
+            <LatestPosts />
+            <Brands />
         </div>
     );
 };
 
 export default Checkout;
+

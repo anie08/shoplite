@@ -2,6 +2,8 @@ import  { useState, useEffect } from "react";
 import classNames from "classnames";
 import { shop, products } from "../../data.js";
 import "./Products.scss";
+import { useRef } from "react";
+import useClickOutside from "../../hooks/useClickOutside.js";
 import PageBanner from "../../components/pageBanner/PageBanner.jsx";
 import Card from "../../components/card/Card.jsx";
 import SectionTitle from "../../components/sectionTitle/SectionTitle.jsx";
@@ -9,7 +11,9 @@ const perPage = 12;
 
 const Products = () => {
     const { categories, tags, brands, price } = shop.sidebar;
-
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
+    const sidebarRef = useRef(null);
+    useClickOutside(sidebarRef, () => setIsFilterOpen(false), isFilterOpen);
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
@@ -50,6 +54,13 @@ const Products = () => {
             <div className="products_inner container">
                 <div className="products_main">
                     <div className="products_top">
+                        <button
+                            className="products_filter-btn"
+                            type="button"
+                            onClick={() => setIsFilterOpen(true)}
+                        >
+                            Filters
+                        </button>
                         <p className="products_results">
                             Showing {visibleProducts.length} of {products.length} results
                         </p>
@@ -59,7 +70,15 @@ const Products = () => {
                             ))}
                         </select>
                     </div>
-
+                    <div className="products_search products_search--top">
+                        <input
+                            className="products_search-input"
+                            placeholder={shop.searchPlaceholder}
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                        <button type="button" className="products_search-btn" aria-label="Search">🔍</button>
+                    </div>
                     <ul className="products_grid">
                         {pageProducts.map((product) => (
                             <li className="products_item" key={product.id}>
@@ -74,6 +93,7 @@ const Products = () => {
                             </li>
                         ))}
                     </ul>
+
                     {pageProducts.length === 0 && (
                         <p className="products_empty">No products found. Try removing a filter.</p>
                     )}
@@ -97,8 +117,17 @@ const Products = () => {
                     </div>
                 </div>
 
-                <aside className="products_sidebar">
-                    <div className="products_search">
+                <aside ref={sidebarRef}
+                       className={classNames("products_sidebar", { "products_sidebar--open": isFilterOpen })}>
+                    <button
+                        className="products_close"
+                        type="button"
+                        aria-label="Close filters"
+                        onClick={() => setIsFilterOpen(false)}
+                    >
+                        ✕
+                    </button>
+                    <div className="products_search products_search--side">
                         <input
                             className="products_search-input"
                             placeholder={shop.searchPlaceholder}

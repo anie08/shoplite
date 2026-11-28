@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import "./Card.scss";
 import classNames from "classnames";
-
+import Picture from "../picture/Picture.jsx";
 const Card = ({ id, image, name, price, oldPrice, isFull }) => {
     const navigate = useNavigate();
 
@@ -16,7 +16,7 @@ const Card = ({ id, image, name, price, oldPrice, isFull }) => {
             onClick={handleClick}
         >
             <div className="card_img-box">
-                <img
+                <Picture
                     className={classNames("card_img", { "card_img--photo": image?.endsWith(".jpg") })}
                     src={image}
                     alt={name}

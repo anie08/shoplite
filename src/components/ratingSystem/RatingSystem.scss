@@ -4,7 +4,7 @@
     padding: 0 62px;
   }
   @media (max-width: 767px) {
-    padding: 0;
+    padding: 0 44px;
   }
 }
 .rating-system_arrow {
@@ -31,7 +31,9 @@
     &--next { right: 0; }
   }
   @media (max-width: 767px) {
-    display: none;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
   }
 }
 .rating-system_block{
@@ -54,6 +56,7 @@
 }
 .rating-system_slide {
   height: auto;
+  width: clamp(260px, calc((100% - 40px) / 3), 450px);
 }
 .rating-system_block_info_item {
   height: 100%;

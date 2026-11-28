@@ -5,13 +5,11 @@ const Brands = () => {
         <section className=" brands">
             <ul className="brands_inner container">
 
-            {brands.map((item) => (
+                {brands.map((brand) => (
 
-
-<li className={`brands_item brands_item--${item.modifier}` } key={item.id}>
-    {item.name}
-    {item.nameLight && <span className="brands_light">{item.nameLight}</span>}
-</li>
+                <li className="brands_item" key={brand.id}>
+                    <img className="brands_img" src={brand.image} alt={brand.name} />
+                </li>
 
                 ))}
             </ul>

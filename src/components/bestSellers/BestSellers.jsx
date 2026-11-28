@@ -29,7 +29,7 @@ const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, product
                         0: { slidesPerView: 2 },
                         576: { slidesPerView: 3 },
                         992: { slidesPerView: 4 },
-                        1200: { slidesPerView: 5 },
+                        1440: { slidesPerView: 5 },
                     }}
                     navigation={{
                         prevEl: ".best-sellers_arrow--prev",
@@ -63,3 +63,4 @@ const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, product
 };
 
 export default BestSellers;
+

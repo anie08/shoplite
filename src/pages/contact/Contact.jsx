@@ -1,3 +1,6 @@
+import RatingSystem from "../../components/ratingSystem/RatingSystem.jsx";
+import LatestPosts from "../../components/latestPosts/LatestPosts.jsx";
+import Brands from "../../components/brands/Brands.jsx";
 import { contact } from "../../data.js";
 import PageBanner from "../../components/pageBanner/PageBanner.jsx";
 import "./Contact.scss";
@@ -44,8 +47,12 @@ const Contact = () => {
                     <button className="contact-main_btn" type="submit">{contact.form.button}</button>
                 </form>
             </section>
+            <RatingSystem />
+            <LatestPosts />
+            <Brands />
         </div>
     );
 };
 
 export default Contact;
+

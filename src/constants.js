@@ -17,7 +17,6 @@ export const NAVIGATION = [
 ];
 export const HEADER_ICONS = [
     { name: "search", icon: "solar:magnifer-outline", label: "Search", to: null },
-    { name: "user", icon: "solar:user-outline", label: "Account", to: "/account" },
     { name: "wishlist", icon: "solar:heart-outline", label: "Wishlist", to: "/wishlist" },
     { name: "cart", icon: "solar:cart-large-minimalistic-outline", label: "Cart", to: "/cart" },
 ];

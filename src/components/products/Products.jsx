@@ -1,6 +1,5 @@
 import  { useState, useEffect } from "react";
 import classNames from "classnames";
-import { shop, products } from "../../data.js";
 import "./Products.scss";
 import { useRef } from "react";
 import useClickOutside from "../../hooks/useClickOutside.js";
@@ -10,7 +9,12 @@ import SectionTitle from "../../components/sectionTitle/SectionTitle.jsx";
 const perPage = 12;
 
 const Products = () => {
-    const { categories, tags, brands, price } = shop.sidebar;
+    const texts = {
+        title: "Shop",
+        searchPlaceholder: "Search products...",
+        sortOptions: ["Default sorting", "Price: low to high", "Price: high to low"],
+        pagination: { prev: "Prev", next: "Next" },
+    };
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const sidebarRef = useRef(null);
     useClickOutside(sidebarRef, () => setIsFilterOpen(false), isFilterOpen);
@@ -20,7 +24,9 @@ const Products = () => {
     const [tag, setTag] = useState(null);
     const [brand, setBrand] = useState(null);
     const [priceRange, setPriceRange] = useState(null);
-
+    const [items, setItems] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
     const toggle = (current, setter, value) =>
         setter(current === value ? null : value);
     const resetFilters = () => {
@@ -31,8 +37,8 @@ const Products = () => {
         setPriceRange(null);
     };
 
-    const visibleProducts = products.filter((p) => {
-        if (search && !p.name.toLowerCase().includes(search.toLowerCase())) return false;
+    const visibleProducts = items.filter((p) => {
+        if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false;
         if (category !== "All" && p.category?.toLowerCase() !== category.toLowerCase()) return false;
         if (tag && !p.tags?.includes(tag.toLowerCase())) return false;
         if (brand && p.brand?.toLowerCase() !== brand.toLowerCase()) return false;
@@ -48,9 +54,19 @@ const Products = () => {
         setPage(1);
     }, [search, category, tag, brand, priceRange]);
 
+    useEffect(() => {
+        fetch("https://dummyjson.com/products?limit=0")
+            .then((res) => {
+                if (!res.ok) throw new Error("Failed to load products");
+                return res.json();
+            })
+            .then((data) => setItems(data.products))
+            .catch((err) => setError(err.message))
+            .finally(() => setIsLoading(false));
+    }, []);
     return (
         <div className="products">
-            <PageBanner title={shop.title} lastLabel={shop.title} />
+            <PageBanner title={texts.title} lastLabel={texts.title} />
             <div className="products_inner container">
                 <div className="products_main">
                     <div className="products_top">
@@ -62,10 +78,10 @@ const Products = () => {
                             Filters
                         </button>
                         <p className="products_results">
-                            Showing {visibleProducts.length} of {products.length} results
+                            Showing {visibleProducts.length} of {items.length} results
                         </p>
                         <select className="products_sort">
-                            {shop.sortOptions.map((option) => (
+                            {texts.sortOptions.map((option) => (
                                 <option key={option} value={option}>{option}</option>
                             ))}
                         </select>
@@ -73,7 +89,7 @@ const Products = () => {
                     <div className="products_search products_search--top">
                         <input
                             className="products_search-input"
-                            placeholder={shop.searchPlaceholder}
+                            placeholder={texts.searchPlaceholder}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
@@ -85,10 +101,10 @@ const Products = () => {
                                 <Card
                                     isFull
                                     id={product.id}
-                                    image={product.image}
-                                    name={product.name}
+                                    name={product.title}
+                                    image={product.thumbnail}
                                     price={product.price}
-                                    oldPrice={product.oldPrice}
+                                    images={product.images}
                                 />
                             </li>
                         ))}
@@ -104,7 +120,7 @@ const Products = () => {
                             disabled={page === 1}
                             onClick={() => setPage(page - 1)}
                         >
-                            {shop.pagination.prev}
+                            {texts.pagination.prev}
                         </button>
                         <span className="products_page-info">{page} / {totalPages}</span>
                         <button
@@ -112,7 +128,7 @@ const Products = () => {
                             disabled={page === totalPages || totalPages === 0}
                             onClick={() => setPage(page + 1)}
                         >
-                            {shop.pagination.next}
+                            {texts.pagination.next}
                         </button>
                     </div>
                 </div>
@@ -130,79 +146,79 @@ const Products = () => {
                     <div className="products_search products_search--side">
                         <input
                             className="products_search-input"
-                            placeholder={shop.searchPlaceholder}
+                            placeholder={texts.searchPlaceholder}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
                         <button type="button" className="products_search-btn" aria-label="Search">🔍</button>
                     </div>
 
+                    {/*<div className="products_block">*/}
+                    {/*    <SectionTitle title={categories.title} isColumn />*/}
+                    {/*    <ul className="products_list">*/}
+                    {/*        {categories.items.map((item) => (*/}
+                    {/*            <li className="products_list-item" key={item}>*/}
+                    {/*                <button*/}
+                    {/*                    className={classNames("products_link", { "products_link--active": category === item })}*/}
+                    {/*                    onClick={() => setCategory(category === item ? "All" : item)}*/}
+                    {/*                >*/}
+                    {/*                    {item}*/}
+                    {/*                </button>*/}
+                    {/*            </li>*/}
+                    {/*        ))}*/}
+                    {/*    </ul>*/}
+                    {/*</div>*/}
+
                     <div className="products_block">
-                        <SectionTitle title={categories.title} isColumn />
-                        <ul className="products_list">
-                            {categories.items.map((item) => (
-                                <li className="products_list-item" key={item}>
-                                    <button
-                                        className={classNames("products_link", { "products_link--active": category === item })}
-                                        onClick={() => setCategory(category === item ? "All" : item)}
-                                    >
-                                        {item}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
+                        {/*<SectionTitle title={tags.title} isColumn />*/}
+                        {/*<ul className="products_list">*/}
+                        {/*    {tags.items.map((item) => (*/}
+                        {/*        <li className="products_list-item" key={item}>*/}
+                        {/*            <button*/}
+                        {/*                className={classNames("products_link", { "products_link--active": tag === item })}*/}
+                        {/*                onClick={() => toggle(tag, setTag, item)}*/}
+                        {/*            >*/}
+                        {/*                {item}*/}
+                        {/*            </button>*/}
+                        {/*        </li>*/}
+                        {/*    ))}*/}
+                        {/*</ul>*/}
                     </div>
 
                     <div className="products_block">
-                        <SectionTitle title={tags.title} isColumn />
-                        <ul className="products_list">
-                            {tags.items.map((item) => (
-                                <li className="products_list-item" key={item}>
-                                    <button
-                                        className={classNames("products_link", { "products_link--active": tag === item })}
-                                        onClick={() => toggle(tag, setTag, item)}
-                                    >
-                                        {item}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
+                        {/*<SectionTitle title={brands.title} isColumn />*/}
+                        {/*<ul className="shop_list">*/}
+                        {/*    {brands.items.map((item) => (*/}
+                        {/*        <li className="products_list-item" key={item}>*/}
+                        {/*            <button*/}
+                        {/*                className={classNames("products_link", { "products_link--active": brand === item })}*/}
+                        {/*                onClick={() => toggle(brand, setBrand, item)}*/}
+                        {/*            >*/}
+                        {/*                {item}*/}
+                        {/*            </button>*/}
+                        {/*        </li>*/}
+                        {/*    ))}*/}
+                        {/*</ul>*/}
                     </div>
 
                     <div className="products_block">
-                        <SectionTitle title={brands.title} isColumn />
-                        <ul className="shop_list">
-                            {brands.items.map((item) => (
-                                <li className="products_list-item" key={item}>
-                                    <button
-                                        className={classNames("products_link", { "products_link--active": brand === item })}
-                                        onClick={() => toggle(brand, setBrand, item)}
-                                    >
-                                        {item}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div className="products_block">
-                        <SectionTitle title={price.title} isColumn />
-                        <ul className="products_list">
-                            {price.items.map((range) => (
-                                <li className="products_list-item" key={range.label}>
-                                    <button
-                                        className={classNames("products_link", {
-                                            "products_link--active": priceRange?.label === range.label,
-                                        })}
-                                        onClick={() =>
-                                            setPriceRange(priceRange?.label === range.label ? null : range)
-                                        }
-                                    >
-                                        {range.label}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
+                        {/*<SectionTitle title={price.title} isColumn />*/}
+                        {/*<ul className="products_list">*/}
+                        {/*    {price.items.map((range) => (*/}
+                        {/*        <li className="products_list-item" key={range.label}>*/}
+                        {/*            <button*/}
+                        {/*                className={classNames("products_link", {*/}
+                        {/*                    "products_link--active": priceRange?.label === range.label,*/}
+                        {/*                })}*/}
+                        {/*                onClick={() =>*/}
+                        {/*                    setPriceRange(priceRange?.label === range.label ? null : range)*/}
+                        {/*                }*/}
+                        {/*            >*/}
+                        {/*                {range.label}*/}
+                        {/*            </button>*/}
+                        {/*        </li>*/}
+                        {/*    ))}*/}
+                        {/*</ul>*/}
                     </div>
                     <button className="products_reset" onClick={resetFilters}>
                         Reset filters

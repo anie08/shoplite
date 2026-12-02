@@ -13,8 +13,8 @@ import {
     FaRegStar,
 
 } from "react-icons/fa";
+import { productPage } from "../../data.js";
 
-import { productPage, products } from "../../data.js";
 import { useCart } from "../../context/CartContext.jsx";
 import { useWishlist } from "../../context/WishlistContext.jsx";
 import "./ProductPage.scss";
@@ -22,38 +22,35 @@ import "./ProductPage.scss";
 const ProductDetails = () => {
     const navigate = useNavigate();
     const { id } = useParams();
-    const found = products.find((item) => item.id === Number(id));
-    const product = found
-        ? { ...productPage, name: found.name, price: `$${found.price}`, images: [found.image] }
-        : productPage;
+    const [product, setProduct] = useState(null);
     const MAX_QUANTITY = 10;
     const { addToCart } = useCart();
     const [isAdded, setIsAdded] = useState(false);
     const { isInWishlist, toggleWishlist } = useWishlist();
-    const productId = found ? found.id : 0;
-    const isLiked = isInWishlist(productId);
+    const isLiked = isInWishlist(Number(id));
     const [selectedColor, setSelectedColor] = useState(
-        product.colors?.items?.[0] || ""
+        product?.colors?.items?.[0] || ""
     );
     const [selectedSize, setSelectedSize] = useState(
-        product.sizes?.items?.[0] || ""
+        product?.sizes?.items?.[0] || ""
     );
     const [activeImage, setActiveImage] = useState(0);
     const [quantity, setQuantity] = useState(1);
 
-    const [activeTab, setActiveTab] = useState(product.tabs?.[0] || "Description");
-    const [reviews, setReviews] = useState(product.reviews || []);
+    const [activeTab, setActiveTab] = useState(productPage.tabs?.[0] || "Description");
+    const [reviews, setReviews] = useState(product?.reviews || []);
     const [reviewRating, setReviewRating] = useState(5);
     const [reviewText, setReviewText] = useState("");
     const [reviewerName, setReviewerName] = useState("");
     const [reviewerEmail, setReviewerEmail] = useState("");
     const [reviewPhoto, setReviewPhoto] = useState(null);
     const [saveInfo, setSaveInfo] = useState(false);
-
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        setSelectedColor(product.colors?.items?.[0] || "");
-        setSelectedSize(product.sizes?.items?.[0] || "");
+        setSelectedColor(product?.colors?.items?.[0] || "");
+        setSelectedSize(product?.sizes?.items?.[0] || "");
         setActiveImage(0);
         setQuantity(1);
     }, [id]);
@@ -64,12 +61,22 @@ const ProductDetails = () => {
         return () => clearTimeout(timer);
     }, [isAdded]);
 
+    useEffect(() => {
+        fetch(`https://dummyjson.com/products/${id}`)
+            .then((res) => {
+                if (!res.ok) throw new Error("Failed to load product");
+                return res.json();
+            })
+            .then((data) => setProduct(data))
+            .catch((err) => setError(err.message))
+            .finally(() => setIsLoading(false));
+    }, [id]);
     const handleAddToCart = () => {
         addToCart(
             {
-                id: found ? found.id : 0,
-                name: product.name,
-                price: found ? found.price : Number(productPage.price.replace(/[^0-9.]/g, "")),
+               id: product.id,
+                name: product.title,
+                price: product.price,
                 image: product.images[activeImage],
             },
             Number(quantity) || 1
@@ -83,9 +90,9 @@ const ProductDetails = () => {
 
     const handleToggleWishlist = () => {
         toggleWishlist({
-            id: productId,
-            name: product.name,
-            price: found ? found.price : Number(productPage.price.replace(/[^0-9.]/g, "")),
+            id: product.id,
+            name: product.title,
+            price: product.price,
             image: product.images[0],
         });
     };
@@ -119,7 +126,8 @@ const ProductDetails = () => {
             reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
         )
         : 5;
-
+    if (isLoading) return <p className="product-page_status">Loading...</p>;
+    if (error) return <p className="product-page_status">{error}</p>;
     return (
         <div className="shoplite-product-page">
             <div className="product-top container">
@@ -137,7 +145,7 @@ const ProductDetails = () => {
                                 <img
                                     className="thumb-btn__img"
                                     src={img}
-                                    alt={`${product.name} ${idx + 1}`}
+                                    alt={`${product.title} ${idx + 1}`}
                                 />
                             </button>
                         ))}
@@ -147,13 +155,13 @@ const ProductDetails = () => {
                         <img
                             className="product-gallery__main-img"
                             src={product.images[activeImage]}
-                            alt={product.name}
+                            alt={product.title}
                         />
                     </div>
                 </div>
 
                 <div className="product-summary">
-                    <h1 className="product-summary__title">{product.name}</h1>
+                    <h1 className="product-summary__title">{product.title}</h1>
 
                     <div className="product-summary__price">{product.price}</div>
 
@@ -167,11 +175,11 @@ const ProductDetails = () => {
                         )}
                     </div>
 
-                    <p className="product-summary__short-text">{product.shortText}</p>
+                    <p className="product-summary__short-text">{product.description}</p>
 
                     <hr className="divider" />
 
-                    {product.colors?.items?.length > 0 && (
+                    {product?.colors?.items?.length > 0 && (
                         <div className="variant-group">
               <span className="variant-group__label">
                 {product.colors.title}
@@ -193,7 +201,7 @@ const ProductDetails = () => {
                         </div>
                     )}
 
-                    {product.sizes?.items?.length > 0 && (
+                    {product?.sizes?.items?.length > 0 && (
                         <div className="variant-group">
               <span className="variant-group__label">
                 {product.sizes.title}
@@ -215,7 +223,7 @@ const ProductDetails = () => {
                         </div>
                     )}
 
-                    <div className="product-summary__stock">{product.stock}</div>
+                    <div className="product-summary__stock">{product.availabilityStatus}</div>
 
                     <QuantityBox quantity={quantity} setQuantity={setQuantity} max={MAX_QUANTITY} />
                     <div className="product-actions">
@@ -224,7 +232,7 @@ const ProductDetails = () => {
                             className="btn-pill btn-pill--primary"
                             onClick={handleOrderNow}
                         >
-                            {product.buttons.orderNow}
+                            {productPage.buttons.orderNow}
                         </button>
 
                         <button
@@ -234,7 +242,7 @@ const ProductDetails = () => {
                             })}
                             onClick={handleAddToCart}
                         >
-                            {isAdded ? "Added ✓" : product.buttons.addToCart}
+                            {isAdded ? "Added ✓" : productPage.buttons.addToCart}
                         </button>
 
                         <button
@@ -259,14 +267,14 @@ const ProductDetails = () => {
                     <div className="product-meta">
                         <p className="product-meta__item">{product.sku}</p>
                         <p className="product-meta__item">{product.category}</p>
-                        <p className="product-meta__item">{product.tags}</p>
+                        <p className="product-meta__item">{product.tags.join(", ")}</p>
                     </div>
                 </div>
             </div>
 
             <div className="product-tabs-section container">
                 <div className="tabs-header">
-                    {product.tabs.map((tab) => {
+                    {productPage.tabs.map((tab) => {
                         const isReviewsTab = tab.toLowerCase().startsWith("reviews");
                         const displayLabel = isReviewsTab
                             ? `Reviews (${reviews.length})`
@@ -288,36 +296,26 @@ const ProductDetails = () => {
                 </div>
 
                 <div className="tabs-content">
-                    {activeTab === product.tabs[0] && (
+                    {activeTab === productPage.tabs[0] && (
                         <div className="tab-pane description-pane">
                             <p className="description-pane__text">{product.description}</p>
                         </div>
                     )}
 
-                    {activeTab === product.tabs[1] && (
+                    {activeTab === productPage.tabs[1] && (
                         <div className="tab-pane additional-pane">
-                            <div className="info-row">
-                                <span className="info-row__label">{product.colors.title}</span>
-                                <strong className="info-row__value">
-                                    {product.colors.items.join(", ")}
-                                </strong>
-                            </div>
-                            <div className="info-row">
-                                <span className="info-row__label">{product.sizes.title}</span>
-                                <strong className="info-row__value">
-                                    {product.sizes.items.join(", ")}
-                                </strong>
-                            </div>
+
+
                             <div className="info-row">
                                 <span className="info-row__label">Info</span>
                                 <strong className="info-row__value">
-                                    {product.sku} | {product.category} | {product.tags}
+                                    {product.sku} | {product.category} | {product.tags.join(", ")}
                                 </strong>
                             </div>
                         </div>
                     )}
 
-                    {activeTab === product.tabs[2] && (
+                    {activeTab === productPage.tabs[2] && (
                         <div className="tab-pane reviews-pane">
                             <div className="reviews-list">
                                 {reviews.map((rev) => (
@@ -357,13 +355,13 @@ const ProductDetails = () => {
 
                             <form className="review-form" onSubmit={handleReviewSubmit}>
                                 <h3 className="review-form__title">
-                                    {product.reviewForm.title}
+                                    {productPage.reviewForm.title}
                                 </h3>
-                                <p className="review-form__note">{product.reviewForm.note}</p>
+                                <p className="review-form__note">{productPage.reviewForm.note}</p>
 
                                 <div className="review-form__field">
                                     <label className="review-form__label">
-                                        {product.reviewForm.ratingLabel}
+                                        {productPage.reviewForm.ratingLabel}
                                     </label>
                                     <div className="star-picker">
                                         {[1, 2, 3, 4, 5].map((star) => (
@@ -385,13 +383,13 @@ const ProductDetails = () => {
 
                                 <div className="review-form__field">
                                     <label className="review-form__label">
-                                        {product.reviewForm.photoLabel}
+                                        {productPage.reviewForm.photoLabel}
                                     </label>
                                     <label className="file-upload-btn">
                     <span className="file-upload-btn__text">
                       {reviewPhoto
                           ? reviewPhoto.name
-                          : product.reviewForm.fileButton}
+                          : productPage.reviewForm.fileButton}
                     </span>
                                         <input
                                             type="file"
@@ -410,7 +408,7 @@ const ProductDetails = () => {
                       rows="4"
                       required
                       className="review-form__textarea"
-                      placeholder={product.reviewForm.reviewPlaceholder}
+                      placeholder={productPage.reviewForm.reviewPlaceholder}
                       value={reviewText}
                       onChange={(e) => setReviewText(e.target.value)}
                   />
@@ -421,7 +419,7 @@ const ProductDetails = () => {
                                         type="text"
                                         required
                                         className="review-form__input"
-                                        placeholder={product.reviewForm.namePlaceholder}
+                                        placeholder={productPage.reviewForm.namePlaceholder}
                                         value={reviewerName}
                                         onChange={(e) => setReviewerName(e.target.value)}
                                     />
@@ -429,7 +427,7 @@ const ProductDetails = () => {
                                         type="email"
                                         required
                                         className="review-form__input"
-                                        placeholder={product.reviewForm.emailPlaceholder}
+                                        placeholder={productPage.reviewForm.emailPlaceholder}
                                         value={reviewerEmail}
                                         onChange={(e) => setReviewerEmail(e.target.value)}
                                     />
@@ -443,7 +441,7 @@ const ProductDetails = () => {
                                         onChange={(e) => setSaveInfo(e.target.checked)}
                                     />
                                     <span className="review-form__checkbox-text">
-                    {product.reviewForm.checkbox}
+                    {productPage.reviewForm.checkbox}
                   </span>
                                 </label>
 
@@ -451,7 +449,7 @@ const ProductDetails = () => {
                                     type="submit"
                                     className="btn-pill btn-pill--primary review-form__submit"
                                 >
-                                    {product.reviewForm.button}
+                                    {productPage.reviewForm.button}
                                 </button>
                             </form>
                         </div>

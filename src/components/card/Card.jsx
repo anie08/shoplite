@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import "./Card.scss";
 import classNames from "classnames";
-import Picture from "../picture/Picture.jsx";
-const Card = ({ id, image, name, price, oldPrice, isFull }) => {
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+const Card = ({ id, image, images, name, price, oldPrice, isFull }) => {
     const navigate = useNavigate();
 
     const handleClick = () => {
@@ -16,11 +19,22 @@ const Card = ({ id, image, name, price, oldPrice, isFull }) => {
             onClick={handleClick}
         >
             <div className="card_img-box">
-                <Picture
-                    className={classNames("card_img", { "card_img--photo": image?.endsWith(".jpg") })}
-                    src={image}
-                    alt={name}
-                />
+                {images?.length > 1 ? (
+                    <Swiper
+                        className="card_slider"
+                        modules={[Pagination]}
+                        pagination={{ clickable: true }}
+                        nested
+                    >
+                        {images.map((src) => (
+                            <SwiperSlide className="card_slide" key={src}>
+                                <img className="card_img" src={src} alt={name} loading="lazy" />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                ) : (
+                    <img className="card_img" src={image} alt={name} loading="lazy" />
+                )}
             </div>
             <div className="card_info">
                 <p className="card_name">{name}</p>

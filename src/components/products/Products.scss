@@ -131,7 +131,7 @@
   color: #ff6543;
 }
 
-.product_link--active {
+.products_link--active {
   color: #ff6543;
 }
 
@@ -219,4 +219,38 @@
 .products_filter-btn, .products_close{
   background: none;
   padding: 20px;
+}
+
+
+
+
+
+.products_skeleton-line {
+  height: 14px;
+  &--short { width: 50%; }
+}
+
+.products_skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 10px 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+}
+
+.products_skeleton-img {
+  width: 100%;
+  max-width: 172px;
+  aspect-ratio: 172 / 195;
+}
+
+.products_skeleton-line {
+  width: 80%;
+  height: 26px;
+  &--short {
+    width: 40%;
+    margin-top: -10px;
+  }
 }

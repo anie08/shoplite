@@ -67,8 +67,10 @@ const ProductDetails = () => {
                 if (!res.ok) throw new Error("Failed to load product");
                 return res.json();
             })
-            .then((data) => setProduct(data))
-            .catch((err) => setError(err.message))
+            .then((data) => {
+                setProduct(data);
+                setReviews(data.reviews);
+            })            .catch((err) => setError(err.message))
             .finally(() => setIsLoading(false));
     }, [id]);
     const handleAddToCart = () => {
@@ -102,14 +104,11 @@ const ProductDetails = () => {
         if (!reviewText.trim() || !reviewerName.trim()) return;
 
         const newReview = {
-            id: Date.now(),
-            name: reviewerName,
-            avatar: reviewPhoto
-                ? URL.createObjectURL(reviewPhoto)
-                : product.reviews?.[0]?.avatar || "",
+            reviewerName: reviewerName,
+            reviewerEmail: reviewerEmail,
             rating: reviewRating,
-            date: new Date().toLocaleDateString("en-US"),
-            text: reviewText,
+            date: new Date().toISOString(),
+            comment: reviewText,
         };
 
         setReviews((prev) => [...prev, newReview]);
@@ -121,13 +120,9 @@ const ProductDetails = () => {
         setReviewPhoto(null);
     };
 
-    const avgRating = reviews.length
-        ? Math.round(
-            reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
-        )
-        : 5;
     if (isLoading) return <p className="product-page_status">Loading...</p>;
     if (error) return <p className="product-page_status">{error}</p>;
+    const avgRating = Math.round(product.rating);
     return (
         <div className="shoplite-product-page">
             <div className="product-top container">
@@ -319,35 +314,22 @@ const ProductDetails = () => {
                         <div className="tab-pane reviews-pane">
                             <div className="reviews-list">
                                 {reviews.map((rev) => (
-                                    <div className="review-card" key={rev.id}>
-                                        <img
-                                            src={rev.avatar}
-                                            alt={rev.name}
-                                            className="review-card__avatar"
-                                        />
+                                    <div className="review-card" key={rev.reviewerEmail + rev.date}>
                                         <div className="review-card__body">
                                             <div className="review-card__stars">
                                                 {[1, 2, 3, 4, 5].map((star) =>
                                                     star <= rev.rating ? (
-                                                        <FaStar
-                                                            className="review-star review-star--filled"
-                                                            key={star}
-                                                        />
+                                                        <FaStar className="review-star review-star--filled" key={star} />
                                                     ) : (
-                                                        <FaRegStar
-                                                            className="review-star review-star--empty"
-                                                            key={star}
-                                                        />
+                                                        <FaRegStar className="review-star review-star--empty" key={star} />
                                                     )
                                                 )}
                                             </div>
                                             <div className="review-card__author">
-                                                <strong className="review-card__name">
-                                                    {rev.name}
-                                                </strong>{" "}
-                                                – <span className="review-card__date">{rev.date}</span>
+                                                <strong className="review-card__name">{rev.reviewerName}</strong>
+                                                {" "}– <span className="review-card__date">{new Date(rev.date).toLocaleDateString("en-US")}</span>
                                             </div>
-                                            <p className="review-card__text">{rev.text}</p>
+                                            <p className="review-card__text">{rev.comment}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -456,8 +438,10 @@ const ProductDetails = () => {
                     )}
                 </div>
             </div>
-            <BestSellers title={productPage.related.title} productIds={productPage.related.productIds}/>
-      <RatingSystem/>
+            <BestSellers
+                title={productPage.related.title}
+                url={`https://dummyjson.com/products/category/${product.category}?limit=10`}
+            />      <RatingSystem/>
 <LatestPosts/>
             <Brands/>
         </div>

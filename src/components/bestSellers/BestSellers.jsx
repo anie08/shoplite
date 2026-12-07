@@ -1,13 +1,21 @@
-import { home, products } from "../../data.js";
+import {  home } from "../../data.js";
 import './BestSellers.scss';
 import {Swiper, SwiperSlide} from "swiper/react";
 import {Navigation, } from "swiper/modules";
 import {Icon} from "@iconify/react";
 import "swiper/css";
+import { useState, useEffect } from "react";
 import Card from "../card/Card.jsx";
 import SectionTitle from "../sectionTitle/SectionTitle.jsx";
-const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, productIds = home.bestSelling.productIds }) => {
-    const bestItems = products.filter((product) => productIds.includes(product.id));
+
+const BestSellers = ({ title = home.bestSelling.title, isSlider = true, url = "https://dummyjson.com/products?sortBy=rating&order=desc&limit=10" }) => {
+    const [bestItems, setBestItems] = useState([]);
+
+    useEffect(() => {
+        fetch(url)
+            .then((res) => res.json())
+            .then((data) => setBestItems(data.products));
+    }, []);
 
     return (
         <section className="best-sellers">
@@ -39,7 +47,7 @@ const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, product
                 >
                     {bestItems.map((item) => (
                         <SwiperSlide key={item.id}>
-                            <Card isFull id={item.id} image={item.image} name={item.name} price={item.price} />
+                            <Card isFull id={item.id} image={item.thumbnail} name={item.title} price={item.price} />
                         </SwiperSlide>
                     ))}
                 </Swiper>
@@ -51,7 +59,7 @@ const BestSellers =  ({ title = home.bestSelling.title, isSlider = true, product
                     <ul className="best-sellers_grid">
                         {bestItems.map((item) => (
                             <li className="best-sellers_item" key={item.id}>
-                                <Card isFull id={item.id} image={item.image} name={item.name} price={item.price} />
+                                <Card isFull id={item.id} image={item.thumbnail} name={item.title} price={item.price} />
                             </li>
                         ))}
                     </ul>

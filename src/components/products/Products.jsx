@@ -1,32 +1,44 @@
-import  { useState, useEffect } from "react";
+import {useState, useEffect,} from "react";
 import classNames from "classnames";
 import "./Products.scss";
-import { useRef } from "react";
+import {useRef} from "react";
 import useClickOutside from "../../hooks/useClickOutside.js";
 import PageBanner from "../../components/pageBanner/PageBanner.jsx";
 import Card from "../../components/card/Card.jsx";
+import {getCategories} from "../../api/categories.js";
+import {useSearchParams} from "react-router-dom";
 import SectionTitle from "../../components/sectionTitle/SectionTitle.jsx";
+import useDebounce from "../../hooks/useDebounce.js";
+
 const perPage = 12;
 
+const texts = {
+    title: "Shop",
+    searchPlaceholder: "Search products...",
+    sortOptions: ["Default sorting", "Price: low to high", "Price: high to low"],
+    pagination: {prev: "Prev", next: "Next"},
+};
+
 const Products = () => {
-    const texts = {
-        title: "Shop",
-        searchPlaceholder: "Search products...",
-        sortOptions: ["Default sorting", "Price: low to high", "Price: high to low"],
-        pagination: { prev: "Prev", next: "Next" },
-    };
     const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const sidebarRef = useRef(null);
-    useClickOutside(sidebarRef, () => setIsFilterOpen(false), isFilterOpen);
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("All");
+    const sidebarRef = useRef(null);
+    useClickOutside(sidebarRef, () => setIsFilterOpen(false), isFilterOpen);
+    const debouncedSearch = useDebounce(search, 500);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const category = searchParams.get("category") || "All";
+    const setCategory = (slug) => {
+        setSearchParams(slug === "All" ? {} : {category: slug});
+    };
     const [tag, setTag] = useState(null);
     const [brand, setBrand] = useState(null);
     const [priceRange, setPriceRange] = useState(null);
     const [items, setItems] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const topRef = useRef(null);
+    const [categories, setCategories] = useState([]);
+    const [total, setTotal] = useState(0);
     const toggle = (current, setter, value) =>
         setter(current === value ? null : value);
     const resetFilters = () => {
@@ -38,38 +50,56 @@ const Products = () => {
     };
 
     const visibleProducts = items.filter((p) => {
-        if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false;
-        if (category !== "All" && p.category?.toLowerCase() !== category.toLowerCase()) return false;
-        if (tag && !p.tags?.includes(tag.toLowerCase())) return false;
-        if (brand && p.brand?.toLowerCase() !== brand.toLowerCase()) return false;
-        if (priceRange && (p.price < priceRange.min || p.price >= priceRange.max)) return false;
-        return true;
+        if (category !== "All" && p.category?.toLowerCase() !== category.toLowerCase()) {
+            return false
+        }
+        if (tag && !p.tags?.includes(tag.toLowerCase())) {
+            return false
+        }
+        if (brand && p.brand?.toLowerCase() !== brand.toLowerCase()) {
+            return false
+        }
+        return !(priceRange && (p.price < priceRange.min || p.price >= priceRange.max));
+
     });
 
-    const totalPages = Math.ceil(visibleProducts.length / perPage);
-    const start = (page - 1) * perPage;
-    const pageProducts = visibleProducts.slice(start, start + perPage);
+    const totalPages = Math.ceil(total / perPage);
 
     useEffect(() => {
         setPage(1);
-    }, [search, category, tag, brand, priceRange]);
-
+    }, [debouncedSearch, category, tag, brand, priceRange]);
     useEffect(() => {
-        fetch("https://dummyjson.com/products?limit=0")
+        getCategories().then((data) => setCategories(data));
+    }, []);
+    useEffect(() => {
+        setIsLoading(true);
+        const skip = (page - 1) * perPage;
+        const url = debouncedSearch
+            ? `https://dummyjson.com/products/search?q=${debouncedSearch}&limit=${perPage}&skip=${skip}`
+            : category !== "All"
+                ? `https://dummyjson.com/products/category/${category}?limit=${perPage}&skip=${skip}`
+                : `https://dummyjson.com/products?limit=${perPage}&skip=${skip}`;
+        fetch(url)
             .then((res) => {
                 if (!res.ok) throw new Error("Failed to load products");
                 return res.json();
             })
-            .then((data) => setItems(data.products))
-            .catch((err) => setError(err.message))
+            .then((data) => {
+                setItems(data.products);
+                setTotal(data.total);
+            })
+            .catch((err) => console.log(err.message))
             .finally(() => setIsLoading(false));
-    }, []);
+    }, [debouncedSearch, category, page]);
+    useEffect(() => {
+        topRef.current?.scrollIntoView({behavior: "smooth", block: "start"});
+    }, [page]);
     return (
         <div className="products">
-            <PageBanner title={texts.title} lastLabel={texts.title} />
+            <PageBanner title={texts.title} lastLabel={texts.title}/>
             <div className="products_inner container">
                 <div className="products_main">
-                    <div className="products_top">
+                    <div className="products_top" ref={topRef}>
                         <button
                             className="products_filter-btn"
                             type="button"
@@ -78,8 +108,7 @@ const Products = () => {
                             Filters
                         </button>
                         <p className="products_results">
-                            Showing {visibleProducts.length} of {items.length} results
-                        </p>
+                            Showing {items.length} of {total} results </p>
                         <select className="products_sort">
                             {texts.sortOptions.map((option) => (
                                 <option key={option} value={option}>{option}</option>
@@ -96,21 +125,32 @@ const Products = () => {
                         <button type="button" className="products_search-btn" aria-label="Search">🔍</button>
                     </div>
                     <ul className="products_grid">
-                        {pageProducts.map((product) => (
-                            <li className="products_item" key={product.id}>
-                                <Card
-                                    isFull
-                                    id={product.id}
-                                    name={product.title}
-                                    image={product.thumbnail}
-                                    price={product.price}
-                                    images={product.images}
-                                />
-                            </li>
-                        ))}
+                        {isLoading
+                            ? Array.from({length: perPage}).map((_, index) => (
+                                <li className="products_item" key={index}>
+                                    <div className="products_skeleton">
+                                        <div className="products_skeleton-img"/>
+                                        <div className="products_skeleton-line"/>
+                                        <div className="products_skeleton-line products_skeleton-line--short"/>
+                                    </div>
+                                </li>
+                            ))
+                            : visibleProducts.map((product) => (
+
+                                <li className="products_item" key={product.id}>
+                                    <Card
+                                        isFull
+                                        id={product.id}
+                                        name={product.title}
+                                        image={product.thumbnail}
+                                        price={product.price}
+                                        images={product.images}
+                                    />
+                                </li>
+                            ))}
                     </ul>
 
-                    {pageProducts.length === 0 && (
+                    {visibleProducts.length === 0 && (
                         <p className="products_empty">No products found. Try removing a filter.</p>
                     )}
 
@@ -134,7 +174,7 @@ const Products = () => {
                 </div>
 
                 <aside ref={sidebarRef}
-                       className={classNames("products_sidebar", { "products_sidebar--open": isFilterOpen })}>
+                       className={classNames("products_sidebar", {"products_sidebar--open": isFilterOpen})}>
                     <button
                         className="products_close"
                         type="button"
@@ -143,31 +183,33 @@ const Products = () => {
                     >
                         ✕
                     </button>
+
                     <div className="products_search products_search--side">
                         <input
                             className="products_search-input"
                             placeholder={texts.searchPlaceholder}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
+
                         />
                         <button type="button" className="products_search-btn" aria-label="Search">🔍</button>
                     </div>
 
-                    {/*<div className="products_block">*/}
-                    {/*    <SectionTitle title={categories.title} isColumn />*/}
-                    {/*    <ul className="products_list">*/}
-                    {/*        {categories.items.map((item) => (*/}
-                    {/*            <li className="products_list-item" key={item}>*/}
-                    {/*                <button*/}
-                    {/*                    className={classNames("products_link", { "products_link--active": category === item })}*/}
-                    {/*                    onClick={() => setCategory(category === item ? "All" : item)}*/}
-                    {/*                >*/}
-                    {/*                    {item}*/}
-                    {/*                </button>*/}
-                    {/*            </li>*/}
-                    {/*        ))}*/}
-                    {/*    </ul>*/}
-                    {/*</div>*/}
+                    <div className="products_block">
+                        <SectionTitle title="Categories" isColumn/>
+                        <ul className="products_list">
+                            {[{slug: "All", name: "All"}, ...categories].map((item) => (
+                                <li className="products_list-item" key={item.slug}>
+                                    <button
+                                        className={classNames("products_link", {"products_link--active": category === item.slug})}
+                                        onClick={() => setCategory(item.slug)}
+                                    >
+                                        {item.name}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
                     <div className="products_block">
                         {/*<SectionTitle title={tags.title} isColumn />*/}

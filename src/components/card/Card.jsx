@@ -5,12 +5,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-const Card = ({ id, image, images, name, price, oldPrice, isFull }) => {
+const Card = ({ id, image, images, name, price, oldPrice, isFull, link }) => {
     const navigate = useNavigate();
 
     const handleClick = () => {
 
-        navigate(`/products/${id}`);
+        navigate(link || `/products/${id}`);
     };
 
     return (
